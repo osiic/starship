@@ -1,63 +1,56 @@
-# 🌟 Starship Config - Catppuccin Mocha Edition
+# Starship Configuration (Catppuccin Edition)
 
-This repository contains my personal configuration for [Starship](https://starship.rs), the minimal, blazing-fast, and customizable prompt for any shell.
+Minimal [Starship](https://starship.rs) prompt configuration using the [Catppuccin](https://github.com/catppuccin/starship) color palette (default: `catppuccin_mocha`).
 
-> ✨ Uses the beautiful [Catppuccin Mocha](https://github.com/catppuccin/starship) color palette.
+## One-Line Install
 
----
-
-## 🚀 One-liner Install (Plug and Play)
-
-Run this command to install Starship, apply the config, dan aktifkan otomatis di `.bashrc`, `.zshrc`, dan `.profile`:
+Installs Starship (if missing), deploys `starship.toml` to `~/.config/starship.toml`, and enables Starship in `~/.bashrc` / `~/.zshrc`:
 
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/yourusername/starship-config/main/install.sh)
+curl -fsSL https://raw.githubusercontent.com/osiic/starship/main/install.sh | bash
 ```
 
----
-
-## 🧰 Manual Install (If Needed)
+Config-only deploy (skip installing the `starship` binary):
 
 ```bash
-# 1. Clone this repository
-git clone https://github.com/osiic/starship.git
-cd starship
+curl -fsSL https://raw.githubusercontent.com/osiic/starship/main/install.sh | bash -s -- --config-only
+```
 
-# 2. Install Starship (if not installed)
-curl -sS https://starship.rs/install.sh | sh
+## Structure
 
-# 3. Copy config file
+```text
+.
+├── starship.toml    # Prompt config + all 4 Catppuccin palettes
+├── install.sh       # Standalone installer & shell init helper
+└── README.md
+```
+
+## Switching Catppuccin Flavor
+
+`starship.toml` includes all four Catppuccin palettes (`catppuccin_mocha`, `catppuccin_macchiato`, `catppuccin_frappe`, `catppuccin_latte`). To switch, change line 2 in `starship.toml`:
+
+```toml
+palette = "catppuccin_mocha"
+```
+
+## Manual Install / GNU Stow
+
+```bash
+# 1. Install Starship (Arch Linux)
+sudo pacman -S --needed starship
+
+# 2. Link or copy starship.toml to ~/.config/starship.toml
 mkdir -p ~/.config
 cp starship.toml ~/.config/starship.toml
 
-# 4. Add starship to your shell config
-echo 'eval "$(starship init bash)"' >> ~/.bashrc
-echo 'eval "$(starship init zsh)"' >> ~/.zshrc
-echo 'eval "$(starship init bash)"' >> ~/.profile
-
-# 5. Apply changes
-source ~/.bashrc
-source ~/.zshrc
-source ~/.profile
+# 3. Enable in your shell
+echo 'eval "$(starship init bash)"' >> ~/.bashrc   # for Bash
+echo 'eval "$(starship init zsh)"'  >> ~/.zshrc    # for Zsh
 ```
 
----
+> Requires a Nerd Font (such as **JetBrainsMono Nerd Font**) for the prompt glyph (`󰄛`).
 
-## 📸 Preview
-
-> Customize your terminal with vibrant colors and a clean, elegant prompt.
-<img width="441" height="218" alt="{EED1F70A-5673-48C5-B38B-609B82702611}" src="https://github.com/user-attachments/assets/fcc0a96f-83fd-404b-bd0b-717a909f1fe3" />
-
----
-
-## 🎨 Theme
-
-This config uses the `catppuccin_mocha` palette with customized prompt symbols and colors.  
-You can tweak it in the `starship.toml` file.
-
----
-
-## 📎 Credits
+## Credits
 
 - [Starship](https://starship.rs)
-- [Catppuccin Theme](https://github.com/catppuccin/starship)
+- [Catppuccin for Starship](https://github.com/catppuccin/starship)
